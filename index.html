@@ -2,217 +2,436 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Anish Hegde – AI & ML Resume</title>
+  <title>Anish Hegde | AI & ML Engineer</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
+    :root {
+      --bg-color: #050505;
+      --card-bg: rgba(20, 20, 25, 0.6);
+      --primary: #00f2ff; /* Cyan */
+      --secondary: #bd00ff; /* Purple */
+      --text-main: #ffffff;
+      --text-sub: #a0a0a0;
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      margin: 0;
-      padding: 0;
-      background: #f4f4f7;
-      color: #222;
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.6;
     }
+
+    /* Animated Background Mesh */
+    .bg-mesh {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: radial-gradient(circle at 10% 20%, rgba(0, 242, 255, 0.05) 0%, transparent 40%),
+                  radial-gradient(circle at 90% 80%, rgba(189, 0, 255, 0.05) 0%, transparent 40%);
+    }
+
+    /* Container */
     .container {
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 24px 20px 40px;
-      background: #ffffff;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-      border-radius: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
     }
-    h1 {
-      margin: 0;
-      font-size: 2rem;
-    }
-    .sub {
-      color: #555;
-      margin-top: 4px;
-      font-size: 0.95rem;
-    }
-    a {
-      color: #0052cc;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    .section {
-      margin-top: 20px;
-      border-top: 1px solid #e3e3e3;
-      padding-top: 16px;
-    }
-    .section h2 {
-      margin: 0 0 10px;
-      font-size: 1.2rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #333;
-    }
-    .project-title {
-      font-weight: 600;
-    }
-    ul {
-      margin: 6px 0 0 18px;
-      padding: 0;
-    }
-    li {
-      margin-bottom: 4px;
-    }
-    .tag-list {
+
+    /* Header / Nav */
+    header {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .tag {
-      font-size: 0.8rem;
-      padding: 4px 8px;
-      border-radius: 999px;
-      border: 1px solid #ddd;
-      background: #fafafa;
-    }
-    .top-row {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 8px;
       align-items: center;
+      padding: 30px 0;
     }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .social-links a {
+      color: var(--text-main);
+      margin-left: 20px;
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 80px 0 60px;
+      animation: fadeIn 1s ease-out;
+    }
+
+    h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--primary), #ffffff, var(--secondary));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 4s linear infinite;
+    }
+
+    .hero p {
+      color: var(--text-sub);
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
     .btn {
       display: inline-block;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid #0052cc;
+      padding: 12px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      margin: 5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #000;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+      transform: scale(1.05);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      backdrop-filter: blur(5px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Sections */
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      margin: 80px 0 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--glass-border), transparent);
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 25px;
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(0, 242, 255, 0.3);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .card-subtitle {
+      color: var(--primary);
       font-size: 0.9rem;
-      margin-top: 8px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: block;
     }
-    .btn:hover {
-      background: #0052cc;
-      color: #fff;
+
+    .card p {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      margin-bottom: 15px;
     }
-    @media (max-width: 600px) {
-      .container {
-        margin: 16px;
-        padding: 16px;
-      }
+
+    /* Skills Tags */
+    .tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .tag:hover {
+      background: rgba(0, 242, 255, 0.1);
+      border-color: var(--primary);
+      color: var(--primary);
+      cursor: default;
+    }
+
+    /* List styling */
+    .list-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      color: var(--text-sub);
+    }
+    
+    .list-item i {
+      color: var(--secondary);
+      margin-right: 12px;
+      margin-top: 5px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 50px 0;
+      margin-top: 50px;
+      border-top: 1px solid var(--glass-border);
+      color: var(--text-sub);
+    }
+
+    /* Animations */
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 { font-size: 2.5rem; }
+      .hero { padding: 50px 0; }
     }
   </style>
 </head>
 <body>
+  
+  <div class="bg-mesh"></div>
+
   <div class="container">
-    <div class="top-row">
+    <header>
+      <div class="logo">ANISH HEGDE</div>
+      <div class="social-links">
+        <a href="https://linkedin.com/in/anish-hegde" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/anish0045h" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="mailto:anishhegde004@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>I Build <span class="gradient-text">Intelligent Systems</span></h1>
+      <p>
+        AI & ML Engineer | 8.55 CGPA | Generative AI & Computer Vision<br>
+        Based in Bengaluru, India
+      </p>
       <div>
-        <h1>Anish Hegde</h1>
-        <div class="sub">
-          Bengaluru · 
-          <a href="mailto:anishhegde004@gmail.com">anishhegde004@gmail.com</a> · 
-          8277271646
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="AnishHegde_CV.pdf" target="_blank" class="btn btn-outline">Download CV <i class="fas fa-download"></i></a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">About Me</h2>
+      <div class="card" style="border-left: 3px solid var(--secondary);">
+        <p style="font-size: 1.05rem; color: #eee;">
+          [cite_start]A motivated B.Tech undergraduate in Artificial Intelligence and Machine Learning[cite: 7]. 
+          [cite_start]I possess hands-on experience across the complete ML workflow: EDA, preprocessing, model development, and deployment[cite: 7]. 
+          [cite_start]Proficient in Python, TensorFlow, and PyTorch, with a deep interest in NLP and LLMs[cite: 8]. 
+          [cite_start]I am eager to apply problem-solving skills to real-world challenges[cite: 10].
+        </p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="grid">
+        
+        <div class="card">
+          <h3>Smart Hydroponic</h3>
+          <span class="card-subtitle">PyTorch • CNN • Flask • IoT</span>
+          [cite_start]<p>Built a CNN-based leaf disease classification model using PyTorch for high-accuracy image recognition[cite: 19]. [cite_start]Integrated real-time IoT data visualization via ThingSpeak[cite: 21].</p>
+          <div class="tag-container" style="margin-top: auto;">
+            <span class="tag">Computer Vision</span>
+            <span class="tag">IoT</span>
+          </div>
         </div>
-        <div class="sub">
-          <a href="https://linkedin.com/in/anish-hegde" target="_blank">LinkedIn</a> ·
-          <a href="https://github.com/anish0045h" target="_blank">GitHub</a>
+
+        <div class="card">
+          <h3>AI News Summarizer</h3>
+          <span class="card-subtitle">NLP • Hugging Face • BeautifulSoup</span>
+          [cite_start]<p>Engineered an automated Python pipeline for web scraping[cite: 24]. [cite_start]Integrated a Hugging Face Transformer model to power abstractive summarization features[cite: 26].</p>
+          <div class="tag-container">
+            <span class="tag">GenAI</span>
+            <span class="tag">Automation</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Underwater Trash Detection</h3>
+          <span class="card-subtitle">YOLOv8 • TensorFlow • OpenCV</span>
+          [cite_start]<p>Designed a training pipeline for YOLOv8[cite: 29]. [cite_start]Implemented optimization techniques like transfer learning and hyperparameter tuning to improve mAP and IoU scores[cite: 30, 31].</p>
+          <div class="tag-container">
+            <span class="tag">Object Detection</span>
+            <span class="tag">Deep Learning</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Technical Arsenal</h2>
+      <div class="card">
+        <h4 style="margin-bottom: 15px; color: var(--text-main);">Languages & Databases</h4>
+        <div class="tag-container" style="margin-bottom: 25px;">
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">C (Basics)</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">SQLite</span>
+        </div>
+
+        <h4 style="margin-bottom: 15px; color: var(--text-main);">Frameworks & Libraries</h4>
+        <div class="tag-container" style="margin-bottom: 25px;">
+          <span class="tag">TensorFlow</span>
+          <span class="tag">PyTorch</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Streamlit</span>
+        </div>
+
+        <h4 style="margin-bottom: 15px; color: var(--text-main);">Domains</h4>
+        <div class="tag-container">
+          <span class="tag">Generative AI</span>
+          <span class="tag">NLP</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">Transformers</span>
+          <span class="tag">CNNs & RNNs</span>
         </div>
       </div>
-      <div>
-        <a class="btn" href="AnishHegde_CV.pdf" target="_blank">Download PDF Resume</a>
+    </section>
+
+    <div class="grid" style="margin-top: 40px;">
+      <section>
+        <h2 class="section-title" style="margin-top: 0;">Education</h2>
+        <div class="card">
+          <h3>B.E. in AI & Machine Learning</h3>
+          <span class="card-subtitle">Sir M. Visvesvaraya Institute of Technology</span>
+          <p style="margin-bottom: 5px;">CGPA: 8.55</p>
+          <p style="font-size: 0.9rem; color: var(--secondary);">2022 – Jun 2026</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title" style="margin-top: 0;">Activities</h2>
+        <div class="card">
+          <div class="list-item">
+            <i class="fas fa-certificate"></i>
+            [cite_start]<span>Certifications in DSA, SQL, Prompt Engineering, and Deep Learning[cite: 39, 40, 41].</span>
+          </div>
+          <div class="list-item">
+            <i class="fas fa-trophy"></i>
+            [cite_start]<span>Runner-up, VTU Bangalore North Division Cricket Tournament[cite: 44].</span>
+          </div>
+          <div class="list-item">
+            <i class="fas fa-leaf"></i>
+            [cite_start]<span>8th place in state-level horticulture exhibition (400+ medicinal plants)[cite: 46].</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>Designed & Built by Anish Hegde</p>
+      <div style="margin-top: 10px; font-size: 0.9rem;">
+        <span style="margin: 0 10px;">Cricket</span> • 
+        <span style="margin: 0 10px;">Drawing</span> • 
+        <span style="margin: 0 10px;">Travelling</span>
       </div>
-    </div>
+    </footer>
 
-    <div class="section">
-      <h2>About Me</h2>
-      <p>
-        A motivated B.Tech undergraduate in Artificial Intelligence and Machine Learning with an 8.55 CGPA, 
-        experienced across the complete machine learning workflow — including EDA, data preprocessing, 
-        model development, and deployment. Proficient in building AI solutions using Python, TensorFlow, 
-        PyTorch, scikit-learn, NumPy, and Pandas, with a solid understanding of NLP and LLMs for text and 
-        conversational applications. Knowledgeable in deep learning architectures such as Transformers and 
-        Generative AI, with a strong foundation in Data Structures, Algorithms, and core CS principles.
-      </p>
-    </div>
-
-    <div class="section">
-      <h2>Education</h2>
-      <p>
-        <strong>Bachelor of Engineering in Artificial Intelligence and Machine Learning</strong><br />
-        Sir M. Visvesvaraya Institute of Technology, Bangalore<br />
-        CGPA: 8.55 · 2022 – Jun 2026
-      </p>
-    </div>
-
-    <div class="section">
-      <h2>Projects</h2>
-
-      <p class="project-title">Smart Hydroponic (PyTorch, CNN, Flask, HTML, CSS)</p>
-      <ul>
-        <li>Built a CNN-based leaf disease classification model using PyTorch for high-accuracy image recognition.</li>
-        <li>Developed a computer vision pipeline with preprocessing, feature extraction, and multi-class prediction using OpenCV and deep learning.</li>
-        <li>Built a Flask web app and integrated ThingSpeak-based IoT data visualization for real-time sensor monitoring.</li>
-      </ul>
-
-      <p class="project-title">AI News Summarizer (BeautifulSoup, Hugging Face, NLP)</p>
-      <ul>
-        <li>Engineered an automated web-scraping pipeline using BeautifulSoup for news data extraction.</li>
-        <li>Implemented text cleaning and normalization for robust downstream NLP tasks.</li>
-        <li>Integrated a Hugging Face Transformer model via API to perform abstractive news summarization.</li>
-      </ul>
-
-      <p class="project-title">Underwater Trash Detection (YOLOv8, Python, OpenCV, TensorFlow)</p>
-      <ul>
-        <li>Designed and executed a complete training pipeline for a YOLOv8 object detection model.</li>
-        <li>Applied data augmentation, transfer learning, and hyperparameter tuning to improve detection accuracy.</li>
-        <li>Deployed the model for real-time inference and evaluated performance using mAP and IoU.</li>
-      </ul>
-    </div>
-
-    <div class="section">
-      <h2>Skills</h2>
-      <div class="tag-list">
-        <span class="tag">Python</span>
-        <span class="tag">C (Basics)</span>
-        <span class="tag">SQL</span>
-        <span class="tag">MySQL</span>
-        <span class="tag">SQLite</span>
-        <span class="tag">NumPy</span>
-        <span class="tag">Pandas</span>
-        <span class="tag">Scikit-learn</span>
-        <span class="tag">TensorFlow</span>
-        <span class="tag">PyTorch</span>
-        <span class="tag">Keras</span>
-        <span class="tag">Streamlit</span>
-        <span class="tag">OpenCV</span>
-        <span class="tag">BeautifulSoup</span>
-        <span class="tag">EDA</span>
-        <span class="tag">Supervised Learning</span>
-        <span class="tag">Unsupervised Learning</span>
-        <span class="tag">CNNs</span>
-        <span class="tag">RNNs</span>
-        <span class="tag">LSTMs</span>
-        <span class="tag">Transformers</span>
-        <span class="tag">Generative AI</span>
-        <span class="tag">NLP</span>
-      </div>
-    </div>
-
-    <div class="section">
-      <h2>Certifications & Activities</h2>
-      <ul>
-        <li>Data Structures and Algorithms (DSA)</li>
-        <li>SQL and Data Science</li>
-        <li>Prompt Engineering</li>
-        <li>Machine Learning and Deep Learning Specialization</li>
-        <li>Runner-up with college cricket team in VTU Bangalore North Division Cricket Tournament</li>
-        <li>Active member of college drama club with multiple inter-college performances</li>
-        <li>8th place in a state-level horticulture exhibition with 400+ medicinal plants and herbs</li>
-      </ul>
-    </div>
-
-    <div class="section">
-      <h2>Languages & Hobbies</h2>
-      <p>
-        <strong>Languages:</strong> Kannada (Native), English (Proficient), Hindi (Proficient)<br />
-        <strong>Hobbies:</strong> Cricket, Drawing, Travelling, Skill Development
-      </p>
-    </div>
   </div>
 </body>
 </html>
