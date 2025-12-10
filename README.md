@@ -12,6 +12,7 @@ BE in AI & ML — Sir M. Visvesvaraya Institute of Technology, Bangalore
 AnishHegde_CV
 
 🚀 Key Projects
+
 🔹 Smart Hydroponic System (Flask, PyTorch, IoT)
 
 Built a CNN-based leaf disease detection model using PyTorch
@@ -21,6 +22,7 @@ Developed a Flask web app with real-time IoT data visualization from ThingSpeak
 End-to-end pipeline including preprocessing, classification & monitoring dashboard 
 
 AnishHegde_CV
+
 
 🔹 AI News Summarizer (Hugging Face, NLP, Web Scraping)
 
@@ -32,6 +34,7 @@ Integrated Transformer-based abstractive summarization via API
 
 AnishHegde_CV
 
+
 🔹 Underwater Trash Detection (YOLOv8 + CV)
 
 Trained YOLOv8 with transfer learning & augmentation
@@ -41,6 +44,7 @@ Real-time inference deployment with mAP & IoU-based evaluation
 Optimized model for marine waste classification tasks 
 
 AnishHegde_CV
+
 
 🛠 Skills
 
