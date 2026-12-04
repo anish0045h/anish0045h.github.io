@@ -8,121 +8,223 @@
   <meta property="og:title" content="Anish Hegde – AI/ML Engineer &amp; Software Developer" />
   <meta property="og:description" content="LLM agents, computer vision and enterprise apps on Azure. Projects, experience and resume." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#050816" />
+  <meta name="theme-color" content="#08090A" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308090A'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='%23F7F8F8'%3EA%3C/text%3E%3Ccircle cx='24' cy='23' r='2.4' fill='%235E6AD2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
+    /* ---------- Design tokens (Builder / dev-tool · Linear recipe) ---------- */
     :root{
-      --bg:#050816; --panel:#0b1224; --panel2:#0f1830; --text:#e6e9f2; --muted:#9aa4bd;
-      --accent:#38bdf8; --accent2:#a78bfa; --line:rgba(148,163,184,.22); --ok:#34d399;
-      --radius:16px;
+      --bg:#08090A; --s1:#16171C; --s2:#1E1F25; --s3:#26272E;
+      --line:rgba(255,255,255,.06); --line2:rgba(255,255,255,.12);
+      --text:#F7F8F8; --text2:#9CA3AF; --text3:#868E9C;
+      --accent:#5E6AD2; --accent-rgb:94 106 210; --accent-fg:#AEB5F2;
+      --display:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+      --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+      --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      --r1:6px; --r2:12px; --r3:16px;
+      --sec:96px; --pad:24px;
+      --ease:cubic-bezier(.22,1,.36,1);
     }
+    html[data-density="compact"]{--sec:64px;--pad:18px}
+
     *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;scroll-padding-top:72px}
-    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:
-      radial-gradient(900px 500px at 0% 0%,rgba(56,189,248,.13),transparent 60%),
-      radial-gradient(900px 500px at 100% 20%,rgba(167,139,250,.12),transparent 60%),var(--bg);
-      color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+    html{scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:dark}
+    body{font-family:var(--body);font-size:16px;line-height:1.6;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;text-wrap:pretty}
     a{color:inherit}
-    .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#04101c;padding:8px 12px;border-radius:8px;z-index:100}
+    ::selection{background:rgb(var(--accent-rgb) / .35)}
+    .skip{position:absolute;left:-999px;top:8px;background:var(--text);color:var(--bg);padding:8px 12px;border-radius:var(--r1);z-index:100}
     .skip:focus{left:12px}
-    :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-    .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    :focus-visible{outline:2px solid var(--accent-fg);outline-offset:3px;border-radius:var(--r1)}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+    .mono{font-family:var(--mono)}
 
-    nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,8,22,.72);border-bottom:1px solid var(--line)}
-    nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-    .brand{font-weight:700;letter-spacing:.02em;text-decoration:none}
-    .brand span{color:var(--accent)}
-    nav ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap}
-    nav ul a{display:block;padding:6px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:.92rem}
-    nav ul a:hover{color:var(--text);background:rgba(148,163,184,.12)}
+    /* ---------- Nav ---------- */
+    nav{position:sticky;top:0;z-index:50;background:rgba(8,9,10,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+    .brand{font-family:var(--display);font-weight:600;letter-spacing:-.01em;text-decoration:none;font-size:1.02rem;white-space:nowrap}
+    .brand i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:3px;vertical-align:baseline}
+    nav ul{display:flex;gap:2px;list-style:none}
+    nav ul a{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--r1);color:var(--text2);text-decoration:none;font-size:.9rem;transition:color .15s,background .15s}
+    nav ul a:hover,nav ul a.on{color:var(--text);background:var(--s2)}
+    kbd{font-family:var(--mono);font-size:.68rem;line-height:1;padding:3px 5px;border:1px solid var(--line2);border-radius:5px;background:var(--s1);color:var(--text3)}
+    .nav-cta{font-size:.86rem;font-weight:500;text-decoration:none;padding:6px 12px;border:1px solid var(--line2);border-radius:var(--r1);white-space:nowrap;transition:background .15s,border-color .15s}
+    .nav-cta:hover{background:var(--s2);border-color:rgba(255,255,255,.2)}
 
-    .hero{padding:84px 0 56px}
-    .status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(15,24,48,.7);padding:5px 12px;border-radius:999px;font-size:.82rem;color:var(--muted)}
-    .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(52,211,153,.18)}
-    h1{font-size:clamp(2.2rem,5.5vw,3.8rem);line-height:1.08;margin:18px 0 14px;letter-spacing:-.02em}
-    h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-    .lead{max-width:680px;color:var(--muted);font-size:1.1rem}
-    .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.95rem;background:var(--panel)}
-    .btn:hover{border-color:var(--accent)}
-    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#04101c;border:0}
-    .btn.primary:hover{filter:brightness(1.08)}
-    .alt{margin-top:14px;font-size:.86rem;color:var(--muted)}
-    .alt a{color:var(--accent);text-decoration:none;margin-right:10px}
-    .alt a:hover{text-decoration:underline}
+    /* ---------- Hero ---------- */
+    .hero{position:relative;padding:112px 0 72px;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:560px;pointer-events:none;
+      background:radial-gradient(520px 320px at 18% 30%,rgb(var(--accent-rgb) / .08),transparent 70%),
+                 radial-gradient(460px 280px at 80% 10%,rgb(var(--accent-rgb) / .05),transparent 70%)}
+    .hero .wrap{position:relative}
+    .status{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);background:var(--s1);padding:5px 12px 5px 10px;border-radius:999px;font-family:var(--mono);font-size:.76rem;color:var(--text2)}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-fg)}
+    h1{font-family:var(--display);font-weight:600;font-size:clamp(2.7rem,7.2vw,5.4rem);line-height:1.02;letter-spacing:-.035em;margin:28px 0 24px;max-width:15ch}
+    h1 em{font-style:normal;color:var(--text2)}
+    .lead{max-width:60ch;color:var(--text2);font-size:1.12rem;line-height:1.65}
+    .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--r1);border:1px solid var(--line2);background:var(--s1);color:var(--text);text-decoration:none;font-weight:500;font-size:.94rem;transition:background .15s,border-color .15s,transform .15s var(--ease)}
+    .btn:hover{background:var(--s2);border-color:rgba(255,255,255,.22)}
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+    .btn.primary:hover{background:#fff}
+    .btn svg{width:15px;height:15px;flex:none}
+    .alt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;font-size:.8rem;color:var(--text3);font-family:var(--mono)}
+    .alt a{color:var(--text2);text-decoration:none;padding:3px 9px;border:1px solid var(--line);border-radius:var(--r1);background:var(--s1);transition:color .15s,border-color .15s}
+    .alt a:hover{color:var(--accent-fg);border-color:rgb(var(--accent-rgb) / .5)}
 
-    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:44px}
-    .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-    .stat b{display:block;font-size:1.7rem;letter-spacing:-.02em;color:var(--accent)}
-    .stat span{color:var(--muted);font-size:.9rem}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border:1px solid var(--line);border-radius:var(--r3);background:var(--s1);overflow:hidden}
+    .stat{padding:24px;border-left:1px solid var(--line)}
+    .stat:first-child{border-left:0}
+    .stat b{display:block;font-family:var(--display);font-weight:600;font-size:2rem;letter-spacing:-.03em;line-height:1.1}
+    .stat b small{font-family:var(--mono);font-weight:400;font-size:.78rem;color:var(--accent-fg);letter-spacing:0;margin-left:6px}
+    .stat span{display:block;margin-top:8px;color:var(--text2);font-size:.88rem;line-height:1.5}
 
-    section{padding:56px 0}
-    h2{font-size:1.65rem;letter-spacing:-.01em;margin-bottom:6px}
-    .sub{color:var(--muted);margin-bottom:26px;max-width:720px}
-    .about{display:grid;grid-template-columns:1.6fr 1fr;gap:26px}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-    .card h3{font-size:1.05rem;margin-bottom:4px}
-    .meta{color:var(--muted);font-size:.88rem}
-    .about p+p{margin-top:12px}
+    /* ---------- Sections ---------- */
+    section{padding:var(--sec) 0 0}
+    .eyebrow{font-family:var(--mono);font-size:.76rem;color:var(--text3);letter-spacing:.04em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+    .eyebrow::after{content:"";height:1px;flex:1;background:var(--line)}
+    h2{font-family:var(--display);font-weight:600;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.025em;line-height:1.1;margin-bottom:12px}
+    .sub{color:var(--text2);max-width:62ch;margin-bottom:40px}
 
-    .timeline{display:grid;gap:16px}
-    .job{display:grid;grid-template-columns:170px 1fr;gap:18px}
-    .job .when{color:var(--muted);font-size:.9rem;padding-top:22px}
-    ul.points{margin:10px 0 0 18px;color:#cdd3e4}
-    ul.points li{margin-top:6px}
+    .panel{background:var(--s1);border:1px solid var(--line);border-radius:var(--r3);padding:var(--pad)}
+    .about{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+    .about p{color:#C9CED8}
+    .about p+p{margin-top:14px}
+    .edu h3{font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
+    .meta{color:var(--text2);font-size:.9rem}
+    .edu .mono{font-size:.8rem;color:var(--text3);display:block;margin:6px 0 20px}
+    .edu hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 
-    .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-    .chip{border:1px solid var(--line);background:transparent;color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.88rem}
-    .chip:hover{color:var(--text);border-color:var(--accent)}
-    .chip[aria-pressed="true"]{background:rgba(56,189,248,.14);color:var(--accent);border-color:var(--accent)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
-    .proj{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:transform .15s,border-color .15s}
-    .proj:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.55)}
+    /* Timeline */
+    .timeline{position:relative;display:grid;gap:16px;padding-left:28px}
+    .timeline::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:var(--line2)}
+    .job{position:relative}
+    .job::before{content:"";position:absolute;left:-28px;top:30px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--text3)}
+    .job.now::before{border-color:var(--accent-fg);background:var(--accent)}
+    .when{font-family:var(--mono);font-size:.78rem;color:var(--text3);margin-bottom:6px}
+    .job h3{font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:-.015em}
+    .job h3 span{color:var(--text2);font-weight:500}
+    ul.points{list-style:none;margin-top:14px;display:grid;gap:8px}
+    ul.points li{position:relative;padding-left:18px;color:#C9CED8;font-size:.97rem}
+    ul.points li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:1px;background:var(--text3)}
+
+    /* Projects */
+    .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+    .chip{border:1px solid var(--line);background:transparent;color:var(--text2);padding:6px 12px;border-radius:var(--r1);cursor:pointer;font-family:var(--mono);font-size:.78rem;transition:color .15s,border-color .15s,background .15s}
+    .chip:hover{color:var(--text);border-color:var(--line2)}
+    .chip[aria-pressed="true"]{background:rgb(var(--accent-rgb) / .14);color:var(--accent-fg);border-color:rgb(var(--accent-rgb) / .5)}
+    .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;grid-auto-flow:dense}
+    .proj{position:relative;grid-column:span 2;display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--line);border-radius:var(--r2);padding:20px;transition:border-color .2s,background .2s,transform .35s var(--ease);isolation:isolate}
+    .proj.feat{grid-column:span 3;padding:26px}
+    .proj::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .25s;
+      background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgb(var(--accent-rgb) / .09),transparent 70%)}
+    .proj:hover{border-color:var(--line2);background:#191A20}
+    .proj:hover::before{opacity:1}
     .proj[hidden]{display:none}
-    .tag{align-self:flex-start;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:10px;border:1px solid var(--line);color:var(--muted)}
-    .tag.work{color:var(--accent2);border-color:rgba(167,139,250,.5)}
-    .proj h3{font-size:1.12rem;margin-bottom:6px}
-    .proj p{color:#cdd3e4;font-size:.95rem}
-    .proj .hl{margin-top:10px;color:var(--ok);font-size:.88rem;font-weight:600}
-    .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-    .stack span{font-size:.76rem;padding:3px 8px;border-radius:6px;background:rgba(148,163,184,.12);color:var(--muted)}
-    .links{margin-top:auto;padding-top:16px;display:flex;gap:14px;font-size:.9rem}
-    .links a{color:var(--accent);text-decoration:none;font-weight:600}
-    .links a:hover{text-decoration:underline}
-    .private{color:var(--muted);font-size:.84rem}
+    .tag{align-self:flex-start;font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
+    .tag.work{color:var(--accent-fg)}
+    .proj h3{font-family:var(--display);font-weight:600;font-size:1.12rem;letter-spacing:-.015em;margin-bottom:8px}
+    .proj.feat h3{font-size:1.45rem}
+    .proj p{color:#C0C5CF;font-size:.93rem;line-height:1.6}
+    .proj.feat p{font-size:.97rem}
+    .proj .hl,.proj.feat .hl{margin-top:12px;font-family:var(--mono);font-size:.78rem;color:var(--text);line-height:1.55;padding:8px 10px;border-radius:var(--r1);background:var(--s2);border:1px solid var(--line)}
+    .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+    .stack span{font-family:var(--mono);font-size:.72rem;padding:3px 8px;border-radius:5px;background:var(--s2);color:var(--text2);border:1px solid var(--line)}
+    .links{margin-top:auto;padding-top:18px;display:flex;gap:16px;font-size:.88rem}
+    .links a{color:var(--accent-fg);text-decoration:none;font-weight:500}
+    .links a:hover{text-decoration:underline;text-underline-offset:3px}
+    .private{color:var(--text3);font-family:var(--mono);font-size:.74rem}
+    .empty{display:none;color:var(--text2);padding:30px 0}
 
-    .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-    .skills h3{font-size:.95rem;color:var(--accent);margin-bottom:10px}
-    .pills{display:flex;flex-wrap:wrap;gap:7px}
-    .pills span{font-size:.84rem;padding:4px 10px;border-radius:8px;background:rgba(148,163,184,.12);color:#d6dbe9}
+    /* Skills */
+    .skills{border:1px solid var(--line);border-radius:var(--r3);background:var(--s1);overflow:hidden}
+    .skill-row{display:grid;grid-template-columns:220px 1fr;gap:20px;padding:20px 24px;border-top:1px solid var(--line);align-items:baseline}
+    .skill-row:first-child{border-top:0}
+    .skill-row h3{font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--text2);letter-spacing:.02em}
+    .pills{display:flex;flex-wrap:wrap;gap:6px}
+    .pills span{font-family:var(--mono);font-size:.78rem;padding:4px 9px;border-radius:var(--r1);background:var(--s2);color:#D5D9E2;border:1px solid var(--line)}
 
-    .contact{text-align:center}
-    .contact .cta{justify-content:center}
-    footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.86rem;text-align:center}
+    /* Contact */
+    .contact .panel{padding:56px 24px;text-align:center;position:relative;overflow:hidden}
+    .contact .panel::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(500px 220px at 50% 0%,rgb(var(--accent-rgb) / .08),transparent 70%)}
+    .contact h2{position:relative;font-size:clamp(2rem,5vw,3.2rem)}
+    .contact .sub{position:relative;margin:0 auto 28px}
+    .contact .cta{position:relative;justify-content:center;margin-top:0}
+    .copy{font-family:var(--mono);font-size:.86rem;cursor:pointer}
+    .copy .ok{color:var(--accent-fg);display:none}
+    .copy.done .ok{display:inline}
+    .copy.done .lbl{display:none}
 
-    @media (max-width:760px){
-      .about{grid-template-columns:1fr}
-      .job{grid-template-columns:1fr;gap:0}
-      .job .when{padding:0 0 4px}
-      .hero{padding-top:56px}
-      nav .wrap{flex-direction:column;align-items:flex-start;height:auto;padding-top:10px;padding-bottom:8px;gap:2px}
-      nav ul{flex-wrap:nowrap;overflow-x:auto;max-width:100%}
-      nav ul a{padding:6px 10px;font-size:.88rem;white-space:nowrap}
+    footer{margin-top:var(--sec);border-top:1px solid var(--line);padding:24px 0;color:var(--text3);font-size:.84rem}
+    footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+    footer button{background:none;border:0;color:var(--text3);font:inherit;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+    footer button:hover{color:var(--text)}
+
+    /* Tweaks (hidden until opened) */
+    .tweaks{position:fixed;right:16px;bottom:16px;z-index:80;width:250px;background:var(--s1);border:1px solid var(--line2);border-radius:var(--r2);padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.3);display:none}
+    .tweaks.open{display:block}
+    .tweaks h4{font-family:var(--display);font-weight:600;font-size:.95rem;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+    .tweaks h4 button{background:none;border:0;color:var(--text3);cursor:pointer;font-size:1.1rem;line-height:1}
+    .tweaks label{display:block;font-family:var(--mono);font-size:.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px}
+    .swatches,.seg{display:flex;gap:6px}
+    .sw{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;outline-offset:2px}
+    .sw[aria-pressed="true"]{border-color:var(--text)}
+    .seg button{flex:1;font-family:var(--mono);font-size:.74rem;padding:6px;border-radius:var(--r1);border:1px solid var(--line2);background:transparent;color:var(--text2);cursor:pointer}
+    .seg button[aria-pressed="true"]{background:rgb(var(--accent-rgb) / .16);color:var(--accent-fg);border-color:rgb(var(--accent-rgb) / .5)}
+
+    /* Reveal motion (only when JS is on) */
+    .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+    .js .reveal.in{opacity:1;transform:none}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:980px){
+      .proj{grid-column:span 3}
+      .proj.feat{grid-column:span 6}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .stat:nth-child(3){border-left:0}
+      .stat:nth-child(n+3){border-top:1px solid var(--line)}
+      nav kbd{display:none}
     }
-    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.proj{transition:none}}
+    @media (max-width:760px){
+      :root{--sec:72px}
+      .hero{padding:72px 0 56px}
+      .about{grid-template-columns:1fr}
+      .skill-row{grid-template-columns:1fr;gap:10px}
+      .nav-cta{display:none}
+      nav .wrap{height:auto;padding-top:10px;padding-bottom:8px;flex-direction:column;align-items:flex-start;gap:2px}
+      nav ul{overflow-x:auto;max-width:100%;flex-wrap:nowrap}
+      nav ul a{white-space:nowrap}
+    }
+    @media (max-width:640px){
+      .proj,.proj.feat{grid-column:span 6}
+      .proj.feat{padding:22px}
+      .stat{padding:18px}
+      .stat b{font-size:1.6rem}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .js .reveal{opacity:1;transform:none;transition:none}
+      .proj,.btn{transition:none}
+    }
+    @media (hover:none){.proj::before{display:none}}
   </style>
+  <script>document.documentElement.className+=' js'</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <nav aria-label="Primary">
     <div class="wrap">
-      <a class="brand" href="#top">Anish<span>.</span>Hegde</a>
+      <a class="brand" href="#top">Anish Hegde<i aria-hidden="true"></i></a>
       <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about"><kbd>1</kbd>About</a></li>
+        <li><a href="#experience"><kbd>2</kbd>Experience</a></li>
+        <li><a href="#projects"><kbd>3</kbd>Projects</a></li>
+        <li><a href="#skills"><kbd>4</kbd>Skills</a></li>
+        <li><a href="#contact"><kbd>5</kbd>Contact</a></li>
       </ul>
+      <a class="nav-cta" href="AnishHegde_CV.pdf">Resume</a>
     </div>
   </nav>
 
@@ -130,44 +232,48 @@
     <header class="hero" id="top">
       <div class="wrap">
         <span class="status"><span class="dot" aria-hidden="true"></span>Open to AI/ML and software roles · Bangalore, India</span>
-        <h1>Hi, I'm Anish.<br /><span class="grad">I build AI that ships to production.</span></h1>
-        <p class="lead">AI/ML engineer and software developer. I build LLM agents, computer vision models and enterprise applications on Azure, and I take them from sandbox to production.</p>
+        <h1>I build AI that <em>ships to production.</em></h1>
+        <p class="lead">I'm Anish, an AI/ML engineer and software developer. I build LLM agents, computer vision models and enterprise applications on Azure, and I take them from sandbox to production.</p>
         <div class="cta">
-          <a class="btn primary" href="AnishHegde_CV.pdf">Download resume</a>
+          <a class="btn primary" href="AnishHegde_CV.pdf">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 13h10"/></svg>
+            Download resume</a>
           <a class="btn" href="https://github.com/anish0045h">GitHub</a>
           <a class="btn" href="https://www.linkedin.com/in/anish-hegde-655b64259/">LinkedIn</a>
           <a class="btn" href="mailto:anishhegde004@gmail.com">Email me</a>
         </div>
-        <p class="alt">Role-specific resumes:
+        <p class="alt">Role-specific resumes
           <a href="resumes/Anish_Hegde_ML_AI.pdf">ML / AI</a>
           <a href="resumes/Anish_Hegde_SDE.pdf">Software Development</a>
-          <a href="resumes/Anish_Hegde_Forward_Deployed_Engineer.pdf">Forward Deployed Engineer</a>
+          <a href="resumes/Anish_Hegde_Forward_Deployed_Engineer.pdf">Forward Deployed</a>
           <a href="resumes/Anish_Hegde_Data_Science_AI.pdf">Data Science / AI</a>
         </p>
-        <div class="stats">
+        <div class="stats reveal">
           <div class="stat"><b>2 apps</b><span>taken over half-built and delivered to production, with CI/CD</span></div>
-          <div class="stat"><b>200+ emails</b><span>and 300+ Excel sheets a month automated for a 6-person team</span></div>
+          <div class="stat"><b>200+<small>emails</small></b><span>and 300+ Excel sheets a month automated for a 6-person team</span></div>
           <div class="stat"><b>3 days</b><span>saved per employee by the payroll automation</span></div>
-          <div class="stat"><b>0.87 mAP50</b><span>underwater trash detection with YOLOv8</span></div>
+          <div class="stat"><b>0.87<small>mAP50</small></b><span>underwater trash detection with YOLOv8</span></div>
         </div>
       </div>
     </header>
 
     <section id="about">
       <div class="wrap">
-        <h2>About</h2>
-        <p class="sub">Practical AI engineering: models and agents that people actually use.</p>
-        <div class="about">
-          <div class="card">
+        <div class="eyebrow reveal">01 / About</div>
+        <h2 class="reveal">Practical AI engineering</h2>
+        <p class="sub reveal">Models and agents that people actually use.</p>
+        <div class="about reveal">
+          <div class="panel">
             <p>I'm an AI &amp; ML engineering graduate who enjoys the whole path from idea to a deployed system: data, model or agent, API, front end, pipeline and production support.</p>
             <p>At Black Box I work on enterprise applications on Azure. My team of two took over two half-built applications and delivered both to production, and I built their CI/CD pipelines. I have also shipped a voice and SMS assistant to production and automated a payroll process that saves a team days of manual work.</p>
             <p>Outside work I build computer vision models, LLM agents and data apps, mostly around problems in agriculture and the environment.</p>
           </div>
-          <div class="card">
+          <div class="panel edu">
             <h3>Bachelor of Engineering, AI &amp; ML</h3>
             <p class="meta">Sir M. Visvesvaraya Institute of Technology, Bangalore</p>
-            <p class="meta">2022 – Jun 2026 · CGPA 8.7</p>
-            <h3 style="margin-top:18px">Currently</h3>
+            <span class="mono">2022 – Jun 2026 · CGPA 8.7</span>
+            <hr />
+            <h3>Currently</h3>
             <p class="meta">AI Engineer Intern at Black Box, building and shipping enterprise AI applications on Azure.</p>
           </div>
         </div>
@@ -176,30 +282,27 @@
 
     <section id="experience">
       <div class="wrap">
-        <h2>Experience</h2>
-        <p class="sub">Real systems, real users, real deadlines.</p>
+        <div class="eyebrow reveal">02 / Experience</div>
+        <h2 class="reveal">Real systems, real deadlines</h2>
+        <p class="sub reveal">Work with real users and real stakeholders.</p>
         <div class="timeline">
-          <article class="card job">
+          <article class="panel job now reveal">
             <div class="when">Jun 2026 – Present</div>
-            <div>
-              <h3>AI Engineer Intern · Black Box</h3>
-              <ul class="points">
-                <li>Took over two half-built enterprise applications (SiteFlow and Tribal Knowledge Capture) with a 2-person team and delivered both from sandbox to production.</li>
-                <li>Built the CI/CD pipelines for both with Azure Container Apps, Azure Container Registry and Docker; wrote automated tests and strengthened security and reliability.</li>
-                <li>Joined DC-IVA during QA, added the employee-location feature, resolved security issues and released it to production.</li>
-                <li>Worked with business stakeholders to turn requirements into delivered features.</li>
-              </ul>
-            </div>
+            <h3>AI Engineer Intern <span>· Black Box</span></h3>
+            <ul class="points">
+              <li>Took over two half-built enterprise applications (SiteFlow and Tribal Knowledge Capture) with a 2-person team and delivered both from sandbox to production.</li>
+              <li>Built the CI/CD pipelines for both with Azure Container Apps, Azure Container Registry and Docker; wrote automated tests and strengthened security and reliability.</li>
+              <li>Joined DC-IVA during QA, added the employee-location feature, resolved security issues and released it to production.</li>
+              <li>Worked with business stakeholders to turn requirements into delivered features.</li>
+            </ul>
           </article>
-          <article class="card job">
+          <article class="panel job reveal">
             <div class="when">Mar 2026 – May 2026</div>
-            <div>
-              <h3>AI Integration Intern · Reliance Consumer Products Limited</h3>
-              <ul class="points">
-                <li>Built Python automation that processes 200+ emails and 300+ Excel sheets a month for a 6-member team, saving about 3 business days per employee.</li>
-                <li>Contributed to AI-powered image-generation automation and workflow integration.</li>
-              </ul>
-            </div>
+            <h3>AI Integration Intern <span>· Reliance Consumer Products Limited</span></h3>
+            <ul class="points">
+              <li>Built Python automation that processes 200+ emails and 300+ Excel sheets a month for a 6-member team, saving about 3 business days per employee.</li>
+              <li>Contributed to AI-powered image-generation automation and workflow integration.</li>
+            </ul>
           </article>
         </div>
       </div>
@@ -207,9 +310,10 @@
 
     <section id="projects">
       <div class="wrap">
-        <h2>Projects</h2>
-        <p class="sub">Work projects from Black Box and Reliance, plus things I built on my own. Code is linked where it is public.</p>
-        <div class="filters" role="group" aria-label="Filter projects">
+        <div class="eyebrow reveal">03 / Projects</div>
+        <h2 class="reveal">Selected work</h2>
+        <p class="sub reveal">Work projects from Black Box and Reliance, plus things I built on my own. Code is linked where it is public.</p>
+        <div class="filters reveal" role="group" aria-label="Filter projects">
           <button class="chip" data-f="all" aria-pressed="true">All</button>
           <button class="chip" data-f="work" aria-pressed="false">Work</button>
           <button class="chip" data-f="llm" aria-pressed="false">LLM &amp; agents</button>
@@ -218,7 +322,7 @@
         </div>
         <div class="grid" id="grid">
 
-          <article class="proj" data-c="work llm">
+          <article class="proj feat" data-c="work llm">
             <span class="tag work">Work · Black Box</span>
             <h3>SiteFlow</h3>
             <p>Enterprise web app for field surveys and project lifecycle management. Taken over half-built and delivered to production by a 2-person team, with its CI/CD pipeline.</p>
@@ -227,7 +331,7 @@
             <div class="links"><span class="private">Company project · private</span></div>
           </article>
 
-          <article class="proj" data-c="work llm">
+          <article class="proj feat" data-c="work llm">
             <span class="tag work">Work · Black Box</span>
             <h3>Tribal Knowledge Capture</h3>
             <p>Platform that turns documents and transcripts into structured knowledge, runbooks and handbooks through a staged LLM pipeline. Delivered from sandbox to production with CI/CD.</p>
@@ -235,7 +339,7 @@
             <div class="links"><span class="private">Company project · private</span></div>
           </article>
 
-          <article class="proj" data-c="work llm">
+          <article class="proj feat" data-c="work llm">
             <span class="tag work">Work · Black Box</span>
             <h3>DC-IVA</h3>
             <p>Voice and SMS attendance assistant integrated with Oracle HCM. I joined during QA, added the employee-location feature, resolved security issues and released it to production.</p>
@@ -243,7 +347,7 @@
             <div class="links"><span class="private">Company project · private</span></div>
           </article>
 
-          <article class="proj" data-c="work data">
+          <article class="proj feat" data-c="work data">
             <span class="tag work">Work · Reliance</span>
             <h3>Payroll Extra-KM Agent</h3>
             <p>Reads travel-claim emails from Outlook, parses Excel attachments, calculates extra-km amounts and appends approved records to a master workbook without duplicates. Packaged as a hardened Windows EXE.</p>
@@ -340,36 +444,65 @@
 
     <section id="skills">
       <div class="wrap">
-        <h2>Skills</h2>
-        <p class="sub">Tools I have used in the projects above.</p>
-        <div class="skills">
-          <div class="card"><h3>Languages</h3><div class="pills"><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span></div></div>
-          <div class="card"><h3>ML &amp; Computer Vision</h3><div class="pills"><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>scikit-learn</span><span>YOLOv8</span><span>OpenCV</span><span>CNNs</span><span>Transfer learning</span></div></div>
-          <div class="card"><h3>LLMs &amp; Generative AI</h3><div class="pills"><span>Azure OpenAI</span><span>Gemini</span><span>Groq</span><span>LangChain</span><span>LangGraph</span><span>RAG</span><span>Vector databases</span><span>Tool calling</span><span>Structured outputs</span></div></div>
-          <div class="card"><h3>Backend &amp; Web</h3><div class="pills"><span>FastAPI</span><span>Flask</span><span>REST APIs</span><span>Next.js</span><span>React</span><span>PostgreSQL</span><span>Prisma</span><span>SQLAlchemy</span><span>Streamlit</span></div></div>
-          <div class="card"><h3>Cloud &amp; DevOps</h3><div class="pills"><span>Azure Container Apps</span><span>Azure Container Registry</span><span>Azure Functions</span><span>Key Vault</span><span>Entra ID</span><span>Docker</span><span>CI/CD</span><span>GitHub Actions</span><span>Git</span></div></div>
-          <div class="card"><h3>Data</h3><div class="pills"><span>pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Prophet</span><span>EDA</span><span>Feature engineering</span></div></div>
+        <div class="eyebrow reveal">04 / Skills</div>
+        <h2 class="reveal">Toolbox</h2>
+        <p class="sub reveal">Tools I have used in the projects above.</p>
+        <div class="skills reveal">
+          <div class="skill-row"><h3>Languages</h3><div class="pills"><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span></div></div>
+          <div class="skill-row"><h3>ML &amp; Computer Vision</h3><div class="pills"><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>scikit-learn</span><span>YOLOv8</span><span>OpenCV</span><span>CNNs</span><span>Transfer learning</span></div></div>
+          <div class="skill-row"><h3>LLMs &amp; Generative AI</h3><div class="pills"><span>Azure OpenAI</span><span>Gemini</span><span>Groq</span><span>LangChain</span><span>LangGraph</span><span>RAG</span><span>Vector databases</span><span>Tool calling</span><span>Structured outputs</span></div></div>
+          <div class="skill-row"><h3>Backend &amp; Web</h3><div class="pills"><span>FastAPI</span><span>Flask</span><span>REST APIs</span><span>Next.js</span><span>React</span><span>PostgreSQL</span><span>Prisma</span><span>SQLAlchemy</span><span>Streamlit</span></div></div>
+          <div class="skill-row"><h3>Cloud &amp; DevOps</h3><div class="pills"><span>Azure Container Apps</span><span>Azure Container Registry</span><span>Azure Functions</span><span>Key Vault</span><span>Entra ID</span><span>Docker</span><span>CI/CD</span><span>GitHub Actions</span><span>Git</span></div></div>
+          <div class="skill-row"><h3>Data</h3><div class="pills"><span>pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Prophet</span><span>EDA</span><span>Feature engineering</span></div></div>
         </div>
       </div>
     </section>
 
     <section id="contact" class="contact">
       <div class="wrap">
-        <h2>Let's talk</h2>
-        <p class="sub" style="margin-inline:auto">I'm looking for AI/ML, software development and forward-deployed engineering roles. The fastest way to reach me is email.</p>
-        <div class="cta">
-          <a class="btn primary" href="mailto:anishhegde004@gmail.com">anishhegde004@gmail.com</a>
-          <a class="btn" href="https://www.linkedin.com/in/anish-hegde-655b64259/">LinkedIn</a>
-          <a class="btn" href="https://github.com/anish0045h">GitHub</a>
+        <div class="eyebrow reveal">05 / Contact</div>
+        <div class="panel reveal">
+          <h2>Let's talk</h2>
+          <p class="sub">I'm looking for AI/ML, software development and forward-deployed engineering roles. The fastest way to reach me is email.</p>
+          <div class="cta">
+            <a class="btn primary" href="mailto:anishhegde004@gmail.com">anishhegde004@gmail.com</a>
+            <button class="btn copy" id="copy" type="button" aria-live="polite"><span class="lbl">Copy email</span><span class="ok">Copied</span></button>
+            <a class="btn" href="https://www.linkedin.com/in/anish-hegde-655b64259/">LinkedIn</a>
+            <a class="btn" href="https://github.com/anish0045h">GitHub</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer><div class="wrap">© <span id="y"></span> Anish Hegde · Bangalore, India</div></footer>
+  <footer>
+    <div class="wrap">
+      <span>© <span id="y"></span> Anish Hegde · Bangalore, India</span>
+      <button type="button" id="tw-open" aria-controls="tweaks" aria-expanded="false">Tweaks <kbd>T</kbd></button>
+    </div>
+  </footer>
+
+  <aside class="tweaks" id="tweaks" aria-label="Tweaks">
+    <h4>Tweaks <button type="button" id="tw-close" aria-label="Close tweaks">×</button></h4>
+    <label>Accent</label>
+    <div class="swatches" id="sw">
+      <button class="sw" type="button" data-a="indigo" style="background:#5E6AD2" aria-label="Indigo" aria-pressed="true"></button>
+      <button class="sw" type="button" data-a="sky" style="background:#38BDF8" aria-label="Sky blue" aria-pressed="false"></button>
+      <button class="sw" type="button" data-a="violet" style="background:#A78BFA" aria-label="Violet" aria-pressed="false"></button>
+    </div>
+    <label>Density</label>
+    <div class="seg" id="dn">
+      <button type="button" data-d="comfortable" aria-pressed="true">Comfortable</button>
+      <button type="button" data-d="compact" aria-pressed="false">Compact</button>
+    </div>
+  </aside>
 
   <script>
+  (function () {
+    var root = document.documentElement;
     document.getElementById('y').textContent = new Date().getFullYear();
+
+    /* Project filters */
     var chips = document.querySelectorAll('.chip'), cards = document.querySelectorAll('#grid .proj');
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
@@ -380,6 +513,78 @@
         });
       });
     });
+
+    /* Card spotlight follows the pointer */
+    cards.forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    /* Reveal on scroll */
+    var items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+      items.forEach(function (el) { io.observe(el); });
+    } else { items.forEach(function (el) { el.classList.add('in'); }); }
+
+    /* Active nav link */
+    var links = document.querySelectorAll('nav ul a');
+    var secs = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
+    function spy() {
+      var y = window.scrollY + 120, cur = -1;
+      secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+      links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+    }
+    window.addEventListener('scroll', spy, { passive: true }); spy();
+
+    /* Keyboard: 1-5 jump to sections, T toggles tweaks */
+    var tw = document.getElementById('tweaks'), twBtn = document.getElementById('tw-open');
+    function setTweaks(open) { tw.classList.toggle('open', open); twBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var t = e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+      if (/^[1-5]$/.test(e.key)) {
+        var s = secs[+e.key - 1];
+        if (s) window.scrollTo({ top: s.offsetTop - 60, behavior: 'smooth' });
+      } else if (e.key === 't' || e.key === 'T') { setTweaks(!tw.classList.contains('open')); }
+      else if (e.key === 'Escape') { setTweaks(false); }
+    });
+    twBtn.addEventListener('click', function () { setTweaks(true); });
+    document.getElementById('tw-close').addEventListener('click', function () { setTweaks(false); });
+
+    /* Tweaks: accent + density, saved per browser */
+    var ACC = {
+      indigo: ['#5E6AD2', '94 106 210', '#AEB5F2'],
+      sky:    ['#38BDF8', '56 189 248', '#7DD3FC'],
+      violet: ['#A78BFA', '167 139 250', '#C4B5FD']
+    };
+    function applyAccent(k) {
+      var a = ACC[k] || ACC.indigo;
+      root.style.setProperty('--accent', a[0]); root.style.setProperty('--accent-rgb', a[1]); root.style.setProperty('--accent-fg', a[2]);
+      document.querySelectorAll('#sw .sw').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.a === k ? 'true' : 'false'); });
+    }
+    function applyDensity(d) {
+      root.setAttribute('data-density', d);
+      document.querySelectorAll('#dn button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.d === d ? 'true' : 'false'); });
+    }
+    function save(k, v) { try { localStorage.setItem('ah-' + k, v); } catch (e) {} }
+    function load(k) { try { return localStorage.getItem('ah-' + k); } catch (e) { return null; } }
+    applyAccent(load('accent') || 'indigo'); applyDensity(load('density') || 'comfortable');
+    document.querySelectorAll('#sw .sw').forEach(function (b) { b.addEventListener('click', function () { applyAccent(b.dataset.a); save('accent', b.dataset.a); }); });
+    document.querySelectorAll('#dn button').forEach(function (b) { b.addEventListener('click', function () { applyDensity(b.dataset.d); save('density', b.dataset.d); }); });
+
+    /* Copy email */
+    var cp = document.getElementById('copy');
+    cp.addEventListener('click', function () {
+      var done = function () { cp.classList.add('done'); setTimeout(function () { cp.classList.remove('done'); }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText('anishhegde004@gmail.com').then(done, function () {}); }
+    });
+  })();
   </script>
 </body>
 </html>
